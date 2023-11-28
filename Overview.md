@@ -3,9 +3,11 @@ format to a file *B* in a different format involves reading the
 contents of *A*.
 
 In the mapping-template language (???), reading data from a file is
-done via a *Reader*. Currently Readers are available for the *rdf*,
-*csv*, *xml* and *json* formats[^1]. Using a *query language* that is
-specific for each format, Readers produce *DataFrames*.
+done via a
+*Reader*. [Readers](https://github.com/cefriel/mapping-template#reader)
+are available for the *rdf*, *csv*, *xml* and *json* formats. Using a
+*query language* that is specific for each format, Readers produce
+*DataFrames*.
 
 *DataFrames* are a flat, non-hierarchical data structures that store
 data extracted from queries as *key-value* associations.
@@ -130,5 +132,3 @@ The specified mapping results to the following turtle.
     ex:25 rdf:type transit:stop ;
       transit:stop "651"^^xsd:int ;
       rdfs:label "Conference center" .
-
-[^1]: https://github.com/cefriel/mapping-template#reader
