@@ -1,11 +1,3 @@
-
-# Table of Contents
-
-1.  [Overview](#org3f87efa)
-
-
-<a id="org3f87efa"></a>
-
 # Overview
 
 The initial step for defining a mapping from a file *A* in a specific
