@@ -2,7 +2,7 @@ The initial step for defining a mapping from a file *A* in a specific
 format to a file *B* in a different format involves reading the
 contents of *A*.
 
-In the mapping-template language (???), reading data from a file is
+In the mapping-template language (MTL), reading data from a file is
 done via a
 *Reader*. [Readers](https://github.com/cefriel/mapping-template#reader)
 are available for the *rdf*, *csv*, *xml* and *json* formats. Using a
