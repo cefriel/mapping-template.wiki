@@ -118,3 +118,19 @@ The VTL '#foreach' construct is used to loop over all the rows in the
 DataFrame. Values are retrieved using the 'map.key' property acess
 syntax.
 
+The specified mapping results to the following turtle.
+
+      @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+    @prefix transit: <http://vocab.org/transit/terms/>.
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+    @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+    @prefix ex: <http://trans.example.com/>.
+    
+    
+    ex:25 rdf:type transit:stop ;
+      transit:stop "645"^^xsd:int ;
+      rdfs:label "International Airport" .
+    ex:25 rdf:type transit:stop ;
+      transit:stop "651"^^xsd:int ;
+      rdfs:label "Conference center" .
+
