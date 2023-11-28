@@ -4,26 +4,13 @@ contents of *A*.
 
 In the mapping-template language (???), reading data from a file is
 done via a *Reader*. Currently Readers are available for the *rdf*,
-*csv*, *xml* and *json* formats. Using a *query language* for each
-format, Readers produce *DataFrames*.
+*csv*, *xml* and *json* formats[^1]. Using a *query language* that is
+specific for each format, Readers produce *DataFrames*.
 
 *DataFrames* are a flat, non-hierarchical data structures that store
 data extracted from queries as *key-value* associations.
 
-For example, let *A* be an xml file, then reading data from the file
-to a DataFrame would be written as:
-
-    #set( $query = '
-        for $stop in /transport/bus/route//stop
-        return map {
-            "stopId": $stop/@id,
-            "stopName": $stop/text(),
-            "busId": $stop/ancestor::bus/@id
-        }')
-    
-    #set( $data = $reader.getDataframe($query))
-
-Considering that *A* is:
+For example, let *A* be the following xml file:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <transport>
@@ -34,6 +21,18 @@ Considering that *A* is:
         </route>
       </bus>
     </transport>
+
+Then reading data from *A* to a DataFrame would be written as:
+
+    #set( $query = '
+        for $stop in /transport/bus/route//stop
+        return map {
+            "stopId": $stop/@id,
+            "stopName": $stop/text(),
+            "busId": $stop/ancestor::bus/@id
+        }')
+    
+    #set( $data = $reader.getDataframe($query))
 
 Where '#set' is an Apache VTL directive to store a value in a
 variable. Variables are denoted with the prefix '$'.  In this case a
@@ -47,9 +46,7 @@ DataFrame stored in '$data' will be:
 
 <colgroup>
 <col  class="org-left" />
-
 <col  class="org-left" />
-
 <col  class="org-left" />
 </colgroup>
 <thead>
@@ -134,3 +131,4 @@ The specified mapping results to the following turtle.
       transit:stop "651"^^xsd:int ;
       rdfs:label "Conference center" .
 
+[^1]: https://github.com/cefriel/mapping-template#reader
