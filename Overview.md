@@ -1,5 +1,3 @@
-# Overview
-
 The initial step for defining a mapping from a file *A* in a specific
 format to a file *B* in a different format involves reading the
 contents of *A*.
