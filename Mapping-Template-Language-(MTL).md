@@ -1,8 +1,11 @@
+This page provides a description of how the Mapping Template Language (MTL) extends the [Velocity Template Language](https://velocity.apache.org/engine/1.7/vtl-reference.html) (VTL) to support mappings between different data representations.
+
+## Data Frame Extraction
 The initial step for defining a mapping from a file *A* in a specific
 format to a file *B* in a different format involves reading the
 contents of *A*.
 
-In the mapping-template language (MTL), reading data from a file is
+In the Mapping Template Language (MTL), reading data from a file is
 done via a
 *Reader*. [Readers](https://github.com/cefriel/mapping-template#reader)
 are available for the *rdf*, *csv*, *xml* and *json* formats. Using a
@@ -13,7 +16,7 @@ are available for the *rdf*, *csv*, *xml* and *json* formats. Using a
 data extracted from queries as *key-value* associations.
 
 For example, let *A* be the following xml file:
-
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <transport>
       <bus id="25">
@@ -23,9 +26,9 @@ For example, let *A* be the following xml file:
         </route>
       </bus>
     </transport>
-
+```
 Then reading data from *A* to a DataFrame would be written as:
-
+```xquery
     #set( $query = '
         for $stop in /transport/bus/route//stop
         return map {
@@ -35,13 +38,13 @@ Then reading data from *A* to a DataFrame would be written as:
         }')
     
     #set( $data = $reader.getDataframe($query))
-
-Where '#set' is an Apache VTL directive to store a value in a
-variable. Variables are denoted with the prefix '$'.  In this case a
-XQuery query is stored in the '$query' variable.
+```
+Where `#set` is an Apache VTL directive to store a value in a
+variable. Variables are denoted with the prefix `$`.  In this case a
+XQuery query is stored in the `$query` variable.
 
 This query is then used to obtain a DataFrame. The content of the
-DataFrame stored in '$data' will be:
+DataFrame stored in `$data` will be:
 
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
