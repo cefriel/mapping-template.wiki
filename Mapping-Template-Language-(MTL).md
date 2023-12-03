@@ -1,6 +1,5 @@
 This page provides a description of how the Mapping Template Language (MTL) extends the [Velocity Template Language](https://velocity.apache.org/engine/1.7/vtl-reference.html) (VTL) to support mappings between different data representations.
 
-## Data Frame Extraction
 The initial step for defining a mapping from a file *A* in a specific
 format to a file *B* in a different format involves reading the
 contents of *A*.
@@ -111,8 +110,7 @@ So the previously shown snippet of a mapping is expanded to:
 
 At the beginning of the mapping, the rdf prefixes and corresponding
 URIs are declared. When this mapping will be executed everything that
-is not a VTL directive will be printed/represented/mantained (???) as
-is.
+is not a VTL directive will be kept as a constant in the generated output.
 
 At the end of the mapping, each map, meaning each row in the DataFrame
 is used to populate the structure of the desired rdf representation.
