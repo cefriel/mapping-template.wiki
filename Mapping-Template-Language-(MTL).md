@@ -123,7 +123,7 @@ A default set of utility functions for data transformation and data frame combin
 
 Custom subclasses of the `TemplateFunctions` class may be defined and provided (e.g., using the `-fun` option via CLI) to modify the set of  functions available in processing the template via the `$functions` interface. The provided class is compiled at runtime and made available through the `$functions` variable in the template.
 
-##### The `$map` variable
+#### The `$map` variable
 
 The `$map` variable contains key-value pairs that can be specified independently from the declarative mapping template and are evaluated at runtime. This is useful if the same template should be run on different input data and the generated output should contain certain constant information that dipend on the considered input but are not available in the input data.
 
@@ -185,10 +185,10 @@ The specified mapping results to the following RDF in Turtle format.
 #### Performance Optimisations ####
 
 1. It is better to avoid nested cycles in the template by using support data structures to access efficiently large data frames. A set of functions is made available through the `$functions` variable to optimise the access to data frames:
-  - `getMap(List<Map<String, String>> results, String key)`: creates a support data structure to access data frames faster. Builds a map associating a single row with its value w.r.t a specified column (key parameter). The assumption is for each row the value for the given column is unique, otherwise, the result will be incomplete.
-  - `getListMap(List<Map<String, String>> results, String key)`: creates a support data structure to access data frames faster. Builds a map associating a value with all rows having that as value for a specified column (key parameter).
-  - `getMapValue(Map<K, V> map, K key)`: if `checkMap(map, key)` is `true` returns the value for `key` in `map`, otherwise returns `null`. 
-  - `getListMapValue(Map<K, List<V>> listMap, K key)`: if `checkMap(listMap, key)` is `true` returns the value for `key` in `listMap`, otherwise returns an empty list.
+- `getMap(List<Map<String, String>> results, String key)`: creates a support data structure to access data frames faster. Builds a map associating a single row with its value w.r.t a specified column (key parameter). The assumption is for each row the value for the given column is unique, otherwise, the result will be incomplete.
+- `getListMap(List<Map<String, String>> results, String key)`: creates a support data structure to access data frames faster. Builds a map associating a value with all rows having that as value for a specified column (key parameter).
+- `getMapValue(Map<K, V> map, K key)`: if `checkMap(map, key)` is `true` returns the value for `key` in `map`, otherwise returns `null`. 
+- `getListMapValue(Map<K, List<V>> listMap, K key)`: if `checkMap(listMap, key)` is `true` returns the value for `key` in `listMap`, otherwise returns an empty list.
 
 2. The access to the data heavily affects the performance of the mappings. It is better to combine the extraction of data from the input data source in the minimum number of data frames possible, i.e., not defining several small data frames for each mapping rule. 
 
