@@ -121,6 +121,8 @@ A default set of utility functions for data transformation and data frame combin
 - `checkMap(Map<K, V> m, K key)`: returns `true` if the map is not null, not empty and contains the key `key`.
 - `mergeResults(List<Map<String,String>> results, List<Map<String,String>> otherResults)`: merge two data frames
 
+#### Custom Functions
+
 Custom subclasses of the `TemplateFunctions` class may be defined and provided (e.g., using the `-fun` option via CLI) to modify the set of  functions available in processing the template via the `$functions` interface. The provided class is compiled at runtime and made available through the `$functions` variable in the template.
 
 #### The `$map` variable
