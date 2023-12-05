@@ -1,5 +1,7 @@
 This page provides a description of how the Mapping Template Language (MTL) extends the [Velocity Template Language](https://velocity.apache.org/engine/1.7/vtl-reference.html) (VTL) to support mappings between different data representations.
 
+A set of example mapping templates is available in the [examples](https://github.com/cefriel/mapping-template/tree/main/examples) folder.
+
 ## Main Concepts
 
 The current documentation assumes a basic knowledge the Apache Velocity Template Engine and VTL. More information on these aspects can be found in the [Velocity User Guide](https://velocity.apache.org/engine/1.7/user-guide.html). The VTL language is extended by introducing three variables that are bound at runtime to the template `Context` and, therefore, are accessible while specifying a mapping template:
