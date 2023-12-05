@@ -30,27 +30,27 @@ This approach can be used to combine data frames extracted from different data s
 
 For example, let the input *A* be the following XML file:
 ```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    <transport>
-      <bus id="25">
-        <route>
-          <stop id="645">International Airport</stop>
-          <stop id="651">Conference center</stop>
-        </route>
-      </bus>
-    </transport>
+<?xml version="1.0" encoding="UTF-8"?>
+<transport>
+  <bus id="25">
+    <route>
+      <stop id="645">International Airport</stop>
+      <stop id="651">Conference center</stop>
+    </route>
+  </bus>
+</transport>
 ```
 Then reading data from *A* to a data frame would be written as:
 ```xquery
-    #set( $query = '
-        for $stop in /transport/bus/route//stop
-        return map {
-            "stopId": $stop/@id,
-            "stopName": $stop/text(),
-            "busId": $stop/ancestor::bus/@id
-        }')
-    
-    #set( $data = $reader.getDataframe($query))
+#set( $query = '
+    for $stop in /transport/bus/route//stop
+    return map {
+        "stopId": $stop/@id,
+        "stopName": $stop/text(),
+        "busId": $stop/ancestor::bus/@id
+    }')
+
+#set( $data = $reader.getDataframe($query))
 ```
 Where `#set` is an Apache VTL directive to store a value in a
 variable. Variables are denoted with the prefix `$`.  In this case a
@@ -137,26 +137,26 @@ The flexibility of VTL can be leveraged to generate any textual data representat
 TAs an example, the previously shown snippet of a mapping can be expanded to generate a set of RDF triples from the data in the extracted dataframe.
 
 ```turtle
-    @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
-    @prefix transit: <http://vocab.org/transit/terms/>.
-    @prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
-    @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
-    @prefix ex: <http://trans.example.com/>.
-    
-    #set( $query = '
-        for $stop in /transport/bus/route//stop
-        return map {
-            "stopId": $stop/@id,
-            "stopName": $stop/text(),
-            "busId": $stop/ancestor::bus/@id
-        }')
-    #set( $data = $reader.getDataframe($query))
-    
-    #foreach($stop in $data)
-    ex:$stop.busId rdf:type transit:stop ;
-      transit:stop "$stop.stopId"^^xsd:int ;
-      rdfs:label "$stop.stopName" .
-    #end
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix transit: <http://vocab.org/transit/terms/>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix ex: <http://trans.example.com/>.
+
+#set( $query = '
+    for $stop in /transport/bus/route//stop
+    return map {
+        "stopId": $stop/@id,
+        "stopName": $stop/text(),
+        "busId": $stop/ancestor::bus/@id
+    }')
+#set( $data = $reader.getDataframe($query))
+
+#foreach($stop in $data)
+ex:$stop.busId rdf:type transit:stop ;
+  transit:stop "$stop.stopId"^^xsd:int ;
+  rdfs:label "$stop.stopName" .
+#end
 ```
 
 At the beginning of the mapping, the RDF prefixes and corresponding
@@ -170,19 +170,20 @@ syntax.
 
 The specified mapping results to the following RDF in Turtle format.
 
-    @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
-    @prefix transit: <http://vocab.org/transit/terms/>.
-    @prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
-    @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
-    @prefix ex: <http://trans.example.com/>.
-    
-    
-    ex:25 rdf:type transit:stop ;
-      transit:stop "645"^^xsd:int ;
-      rdfs:label "International Airport" .
-    ex:25 rdf:type transit:stop ;
-      transit:stop "651"^^xsd:int ;
-      rdfs:label "Conference center" .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix transit: <http://vocab.org/transit/terms/>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix ex: <http://trans.example.com/>.
+
+```turtle
+ex:25 rdf:type transit:stop ;
+  transit:stop "645"^^xsd:int ;
+  rdfs:label "International Airport" .
+ex:25 rdf:type transit:stop ;
+  transit:stop "651"^^xsd:int ;
+  rdfs:label "Conference center" .
+```
 
 #### Performance Optimisations ####
 
