@@ -15,22 +15,29 @@ The initial step for defining a mapping from a file *A* in a specific
 format to a file *B* in a different format involves reading the
 contents of *A*.
 
-In the Mapping Template Language (MTL), the access to input data is performed via the `Reader` interface. Using a *reference formulation* that is specific for each format, a `Reader` allows extracting one or more *data frames* from the input data. A *data frames* is a flat, non-hierarchical and tabular data structure.A data frames is encoded as a `List` of `Map`s, where each map corresponds to a row in the data frame and can be accessed using the name of the columns (i.e., the keys).
+In the Mapping Template Language (MTL), the access to input data is performed via the `Reader` interface. Using a *reference formulation* for a specific format, a `Reader` allows extracting one or more *data frames* from the input data. A *data frames* is a flat, non-hierarchical and tabular data structure. A data frames is encoded as a `List` of `Map`s, where each map corresponds to a row in the data frame and can be accessed using the name of the columns (i.e., the keys).
 
-The currently available `Reader` implementations support *RDF*, *CSV*, *XML* and *JSON* data formats. The `$reader` variable in template can be used to access the `Reader`:
-- For RDF input files the `$reader` variable is bound to an `RDFReader` accepting SPARQL queries to extract a data frame.
+The currently available implementation supports *RDF*, *CSV*, *XML*, *JSON*, and *SQL* inputs via dedicated `Reader`s:
+- For RDF input files or remote triplestore the `$reader` variable is bound to an `RDFReader` accepting SPARQL queries to extract a data frame.
 - For CSV input files the `$reader` variable is bound to a `CSVReader` automatically generating a data frame from the CSV.
 - For XML input files the `$reader` variable is bound to an `XMLReader` accepting XQuery queries to extract a data frame.
 - For JSON input files the `$reader` variable is bound to a `JsonReader` accepting multiple JsonPath queries to extract a data frame.
+- For SQL databases the `$reader` variable is bound to a `SQLReader` accepting SQL queries to extract a data frame.
+The `$reader` variable in template can be used to access the `Reader`. Additional `Reader` implementations can be added to the library also to support alternative *reference formulation*s for the same format.
 
 The `$reader` can be automatically bound to the input data (e.g., if the `mapping-template` is run via CLI), or a `Reader` can be instantiated at runtime from within the template. The `$functions` variable exposes the following methods:
-- `getRDFReaderFromFile(String filename)` and `getRDFReaderFromString(String s)`: returns dynamically a RDFReader from a RDF file or string
-- `getXMLReaderFromFile(String filename)` and `getXMLReaderFromString(String s)`: returns dynamically a XMLReader from a XML file or string
+- `getRDFReaderFromFile(String filename)` and `getRDFReaderFromString(String s)`: returns dynamically an RDFReader from a RDF file or string
+- `getRDFReaderForRepository(String address, String repositoryId, String context)`: returns dynamically an RDFReader for a remote triplestore
+- `getXMLReaderFromFile(String filename)` and `getXMLReaderFromString(String s)`: returns dynamically an XMLReader from a XML file or string
 - `getJSONReaderFromFile(String filename)` and `getJSONReaderFromString(String s)`: returns dynamically a JSONReader from a JSON file or string
 - `getCSVReaderFromFile(String filename)` and `getCSVReaderFromString(String s)`: returns dynamically a CSVReader from a CSV file or string
+- `getSQLReaderFromDatabase(String driver,  String url, String databaseName, String username, String password)`: returns dynamically an SQLReader for a remote SQL Database (MySQL and Postgres currently supported).
+
 This approach can be used to combine data frames extracted from different data sources within the same mapping template.
 
-For example, let the input *A* be the following XML file:
+### Example of Data Frame Definition
+
+Let the input *A* be the following XML file:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <transport>
@@ -55,7 +62,7 @@ Then reading data from *A* to a data frame would be written as:
 #set( $data = $reader.getDataframe($query))
 ```
 Where `#set` is an Apache VTL directive to store a value in a
-variable. Variables are denoted with the prefix `$`.  In this case a
+variable. Variables are denoted with the prefix `$`. In this case a
 XQuery query is stored in the `$query` variable.
 
 This query is then used to obtain a data frame. The content of the
@@ -172,13 +179,14 @@ syntax.
 
 The specified mapping results to the following RDF in Turtle format.
 
+
+```turtle
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
 @prefix transit: <http://vocab.org/transit/terms/>.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
 @prefix ex: <http://trans.example.com/>.
 
-```turtle
 ex:25 rdf:type transit:stop ;
   transit:stop "645"^^xsd:int ;
   rdfs:label "International Airport" .
