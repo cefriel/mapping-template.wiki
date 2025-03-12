@@ -206,3 +206,16 @@ ex:25 rdf:type transit:stop ;
 2. The access to the data heavily affects the performance of the mappings. It is better to combine the extraction of data from the input data source in the minimum number of data frames possible, i.e., not defining several small data frames for each mapping rule. 
 
 3. Too large templates may affect performances. If it is feasible for the specific scenario considered, splitting templates into multiple files and then combining the results may improve performances. 
+
+#### Mapping with multiple Readers ####
+
+When the mapping-template is passed a map containing multiple Readers, where each entry is a key-value pair of `"readerName": Reader`, each `Reader` will be accessible in the template file as:
+
+* `$readers.readerName (or $readers['readerName'])`
+
+If the map contains only a single Reader, that Reader should be accessible in two ways:
+
+*  `$readers.readerName (or $readers['readerName'])`
+*  `$reader` to facilitate reusing existing mappings
+
+This usage scenario happens when the mapping-template is used as a library for another application, for example [Chimera](https://github.com/cefriel/chimera). There is no way to provide a map of Readers as input to the mapping-template when using it as a command line application.
